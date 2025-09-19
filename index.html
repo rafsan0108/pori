@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lock</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Poppins', sans-serif;
+    }
+    .lock-container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 320px;
+      width: 100%;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #ff4e7a;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 2px solid #ffb6c1;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+    }
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(45deg, #ff4e7a, #ff758c);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: linear-gradient(45deg, #ff3366, #ff6680);
+      transform: scale(1.05);
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="lock-container">
+    <h2>Enter Your Name 💖</h2>
+    <input type="text" id="nameInput" placeholder="Type your name...">
+    <button onclick="unlockSite()">Unlock</button>
+    <p class="error" id="errorMsg">❌ Wrong name! Try again.</p>
+  </div>
+
+  <script>
+    function unlockSite() {
+      const inputName = document.getElementById("nameInput").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (inputName.toLowerCase() === "orpi") {
+        window.location.href = "second.html"; // redirect to main site
+      } else {
+        errorMsg.style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
